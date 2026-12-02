@@ -2,11 +2,13 @@
 #include <string.h>
 
 
-int verify_transform_num_bytes(char *num_bytes_str) {   
-    // strtol(num_bytes_str, )     
+int verify_transform_num_bytes(const char *num_bytes_str) {   
+    char * endptr;
+    strtol(num_bytes_str, *endptr, 10);
     // use man strtol for string to long conversion
     // on windows this converts a string to a 32 bit integer while on macos and linux it parses it to 
     // a 64 bit integer
+    
     return 0;
 }
 int main(int argc, char *argv[]) {
