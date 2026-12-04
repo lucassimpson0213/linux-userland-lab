@@ -44,6 +44,7 @@ int main(int argc, char *argv[]) {
   }
 
   const char *file_name = "sample.txt";
+  
   int fd = open(file_name, O_APPEND | O_WRONLY, 644);
   lseek(fd, 0, SEEK_SET);
 
