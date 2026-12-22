@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -std=c11
+CFLAGS = -g -Wall -Wextra -std=c11
 	
 
 atomic: atomic_append.c
@@ -11,6 +11,8 @@ test: atomic_append
 testappend: atomic_append
 	./atomic_append sample.txt 100 x
 
+debug: atomic_append 
+	gdb --args ./atomic_append sample.txt 100
 	
 clean:
-	rm -f atomic_append
+	rm -f atomic_append && rm sample.txt && touch sample.txt
