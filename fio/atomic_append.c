@@ -44,7 +44,7 @@ int main(int argc, char *argv[]) {
 
   const char *file_name = "sample.txt";
   int fd = 0;
-  if (argc >=3)  {
+  if (argc >= 3) {
     fd = open(file_name, O_WRONLY, 644);
   } else {
     fd = open(file_name, O_APPEND | O_WRONLY, 644);
@@ -56,13 +56,14 @@ int main(int argc, char *argv[]) {
         "There has been an error opening the file descriptor in %s: \n %s");
   }
 
-  lseek(fd, 0, SEEK_END);
-
   int amt_bytes = verify_transform_num_bytes(argv[2]);
   const char *null_byte = "";
 
   int result = 0;
   for (int i = 0; i < amt_bytes; i++) {
+    if (argc == 3) {
+      lseek(fd, 0, SEEK_END);
+    }
     result = write(fd, null_byte, 1);
     if (result == -1) {
       printf("\n There has been an error writing to the file descriptor \n");
